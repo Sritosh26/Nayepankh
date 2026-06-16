@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NayePankh Foundation — Giving Wings to Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --sky:    #1a6fa8;
+      --sky-lt: #e8f4fd;
+      --gold:   #e8a020;
+      --leaf:   #2e8b57;
+      --ink:    #111827;
+      --muted:  #6b7280;
+      --bg:     #ffffff;
+      --surface:#f9fafb;
+      --border: #e5e7eb;
+      --card:   #ffffff;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(0,0,0,.08);
+    }
+    [data-theme="dark"] {
+      --sky:    #5baddf;
+      --sky-lt: #0f2a3d;
+      --gold:   #f5b942;
+      --leaf:   #4ade80;
+      --ink:    #f3f4f6;
+      --muted:  #9ca3af;
+      --bg:     #0f172a;
+      --surface:#1e293b;
+      --border: #334155;
+      --card:   #1e293b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background .35s, color .35s;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 5%;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 8px rgba(0,0,0,.06);
+      transition: background .35s, border-color .35s;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 900; color: var(--sky);
+      text-decoration: none;
+    }
+    .nav-logo .bird { font-size: 1.6rem; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--sky); }
+    .btn-donate {
+      background: var(--gold); color: #fff; border: none;
+      padding: 9px 22px; border-radius: 50px;
+      font-weight: 600; font-size: .9rem; cursor: pointer;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+    }
+    .btn-donate:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(232,160,32,.4); }
+    .theme-toggle {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 50%; width: 38px; height: 38px;
+      cursor: pointer; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .35s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      background: linear-gradient(135deg, var(--sky-lt) 0%, var(--bg) 60%);
+      position: relative; overflow: hidden;
+    }
+    .hero-content { max-width: 580px; animation: fadeUp .8s ease both; }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--sky-lt); color: var(--sky);
+      border: 1px solid var(--sky);
+      padding: 5px 14px; border-radius: 50px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.15; font-weight: 900;
+      margin-bottom: 22px;
+    }
+    .hero h1 span { color: var(--sky); }
+    .hero p {
+      font-size: 1.1rem; color: var(--muted);
+      line-height: 1.75; margin-bottom: 36px;
+    }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--sky); color: #fff; border: none;
+      padding: 14px 32px; border-radius: 50px;
+      font-weight: 600; font-size: 1rem; cursor: pointer;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,111,168,.35); }
+    .btn-outline {
+      background: transparent; color: var(--sky);
+      border: 2px solid var(--sky);
+      padding: 12px 28px; border-radius: 50px;
+      font-weight: 600; font-size: 1rem; cursor: pointer;
+      text-decoration: none; transition: background .2s, color .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--sky); color: #fff; }
+
+    .hero-visual {
+      position: absolute; right: 5%; top: 50%;
+      transform: translateY(-50%);
+      width: min(44%, 420px);
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-circle {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #5baddf55, #1a6fa822);
+      border: 2px solid var(--sky);
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(5rem, 12vw, 10rem);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0;
+      background: var(--sky);
+      padding: 0;
+      border-radius: 0;
+    }
+    .stat-item {
+      padding: 36px 28px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 900;
+      color: #fff; display: block;
+    }
+    .stat-label { color: rgba(255,255,255,.8); font-size: .85rem; margin-top: 4px; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 90px 5%; }
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--sky); font-size: .8rem;
+      font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900; line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1.05rem;
+      line-height: 1.7; max-width: 600px;
+    }
+    .section-header { margin-bottom: 56px; }
+
+    /* ── CAUSES ── */
+    .causes-bg { background: var(--surface); }
+    .causes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .cause-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .cause-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(0,0,0,.12); }
+    .cause-icon {
+      font-size: 2.4rem; margin-bottom: 16px;
+      display: block;
+    }
+    .cause-card h3 {
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 10px; color: var(--ink);
+    }
+    .cause-card p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .cause-tag {
+      display: inline-block;
+      background: var(--sky-lt); color: var(--sky);
+      font-size: .75rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 50px; margin-top: 14px;
+    }
+
+    /* ── IMPACT ── */
+    .impact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+    .impact-list { list-style: none; margin-top: 32px; }
+    .impact-list li {
+      display: flex; gap: 14px; align-items: flex-start;
+      margin-bottom: 22px; padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .impact-list li:last-child { border-bottom: none; }
+    .impact-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+    .impact-list li strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+    .impact-list li span { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+
+    .impact-visual {
+      background: linear-gradient(135deg, var(--sky) 0%, #0d4f7a 100%);
+      border-radius: 20px;
+      padding: 48px 36px;
+      color: #fff;
+    }
+    .impact-visual h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; margin-bottom: 28px;
+    }
+    .progress-item { margin-bottom: 22px; }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-size: .85rem; margin-bottom: 8px;
+      color: rgba(255,255,255,.9);
+    }
+    .progress-bar {
+      height: 8px; background: rgba(255,255,255,.2);
+      border-radius: 50px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: var(--gold);
+      border-radius: 50px;
+      animation: fillBar 1.5s ease both;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      aspect-ratio: 1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      background: var(--sky-lt);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      cursor: pointer;
+      transition: transform .3s;
+      border: 1px solid var(--border);
+    }
+    .gallery-item:hover { transform: scale(1.03); }
+    .gallery-item .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,111,168,.85), transparent);
+      display: flex; align-items: flex-end; padding: 16px;
+      opacity: 0; transition: opacity .3s;
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .overlay p { color: #fff; font-size: .85rem; font-weight: 600; }
+
+    /* ── JOIN ── */
+    .join-bg { background: var(--surface); }
+    .join-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .join-card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 36px 28px; text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform .3s;
+    }
+    .join-card:hover { transform: translateY(-5px); }
+    .join-card .icon { font-size: 3rem; margin-bottom: 16px; }
+    .join-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+    .join-card p { color: var(--muted); font-size: .9rem; line-height: 1.6; margin-bottom: 20px; }
+
+    /* ── CONTACT ── */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: start;
+    }
+    .contact-info p { color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
+    .contact-detail {
+      display: flex; gap: 12px; align-items: center;
+      margin-bottom: 16px; color: var(--ink);
+    }
+    .contact-detail span:first-child { font-size: 1.3rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 13px 16px;
+      font-size: .95rem; font-family: inherit;
+      color: var(--ink); outline: none;
+      transition: border-color .2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--sky); }
+    .contact-form textarea { resize: vertical; min-height: 130px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 48px 5% 28px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px; margin-bottom: 40px;
+    }
+    .footer-brand p { color: var(--muted); font-size: .9rem; line-height: 1.7; margin-top: 10px; }
+    .footer-col h4 { font-size: .95rem; font-weight: 700; margin-bottom: 14px; }
+    .footer-col a {
+      display: block; color: var(--muted);
+      text-decoration: none; font-size: .9rem;
+      margin-bottom: 10px; transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--sky); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: .85rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(-50%) translateX(0); }
+      50%       { transform: translateY(-53%) translateX(8px); }
+    }
+    @keyframes fillBar {
+      from { width: 0; }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── HAMBURGER MOBILE ── */
+    .hamburger {
+      display: none; flex-direction: column;
+      gap: 5px; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--ink); border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-visual { display: none; }
+      .impact-wrap, .contact-wrap { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 65px; left: 0; right: 0;
+        background: var(--bg); padding: 20px 5%;
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+      }
+      .hamburger { display: flex; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.2); }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="bird">🕊️</span> NayePankh
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#causes">Causes</a>
+    <a href="#impact">Impact</a>
+    <a href="#join">Join</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn-donate">Donate Now</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <button class="theme-toggle" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-eyebrow">🇮🇳 UP Govt. Registered NGO</span>
+    <h1>Giving <span>Wings</span> to the Underprivileged</h1>
+    <p>NayePankh Foundation has uplifted over 2 lakh lives through free food, education, clothes, and healthcare across India. Every wing we give is a life transformed.</p>
+    <div class="hero-cta">
+      <a href="#causes" class="btn-primary">Explore Our Work</a>
+      <a href="#contact" class="btn-outline">Volunteer With Us</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">🕊️</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stat-item">
+    <span class="stat-num" data-target="200000">0</span>
+    <span class="stat-label">Lives Impacted</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="500">0</span>
+    <span class="stat-label">Active Volunteers</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="12">0</span>
+    <span class="stat-label">Cities Covered</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="5">0</span>
+    <span class="stat-label">Years of Service</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Our Story</span>
+    <h2 class="section-title">Born from Compassion<br>During a Crisis</h2>
+    <p class="section-sub">
+      NayePankh was initiated during the tough times of COVID-19 to help those most in need. What started as a small act of kindness grew into one of India's largest student-led NGOs, affiliated with NITI Aayog and registered under 80G & 12A — making every donation tax-exempt.
+    </p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;" class="reveal">
+    <div class="cause-card">
+      <span class="cause-icon">🌱</span>
+      <h3>Our Mission</h3>
+      <p>To uplift underprivileged communities by addressing daily challenges — hunger, hygiene, education, and basic needs — with dignity and compassion.</p>
+    </div>
+    <div class="cause-card">
+      <span class="cause-icon">🦅</span>
+      <h3>Our Vision</h3>
+      <p>A society where no one is left behind. Where every child is educated, every family is fed, and every individual has the wings to soar.</p>
+    </div>
+    <div class="cause-card">
+      <span class="cause-icon">🤝</span>
+      <h3>Our Values</h3>
+      <p>Integrity, inclusion, and impact. We believe service to mankind is service to God, and we act on that belief every single day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAUSES -->
+<section id="causes" class="causes-bg">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">What We Do</span>
+    <h2 class="section-title">Our Causes</h2>
+    <p class="section-sub">We tackle the most pressing problems facing India's underprivileged communities across four key areas.</p>
+  </div>
+  <div class="causes-grid reveal">
+    <div class="cause-card">
+      <span class="cause-icon">🍛</span>
+      <h3>Food Distribution</h3>
+      <p>Hot meals and ration kits distributed to hungry families, daily wage workers, and stray animals who find it hard to manage basic nutrition.</p>
+      <span class="cause-tag">Zero Hunger</span>
+    </div>
+    <div class="cause-card">
+      <span class="cause-icon">📚</span>
+      <h3>Education</h3>
+      <p>Free tutoring, stationery kits, and scholarship support to ensure every child, regardless of background, gets a fair chance to learn and grow.</p>
+      <span class="cause-tag">Quality Education</span>
+    </div>
+    <div class="cause-card">
+      <span class="cause-icon">👗</span>
+      <h3>Clothing Drives</h3>
+      <p>Seasonal clothing collection and distribution campaigns so no family faces the bitter winters or blazing summers without proper clothing.</p>
+      <span class="cause-tag">Basic Needs</span>
+    </div>
+    <div class="cause-card">
+      <span class="cause-icon">🩸</span>
+      <h3>Menstrual Hygiene</h3>
+      <p>Free sanitary napkins and awareness campaigns among women and youth, breaking stigma and ensuring personal hygiene for all women.</p>
+      <span class="cause-tag">Women's Health</span>
+    </div>
+    <div class="cause-card">
+      <span class="cause-icon">💉</span>
+      <h3>Healthcare Camps</h3>
+      <p>Free medical check-up camps and medicine distribution in underserved areas where healthcare is a distant dream for many.</p>
+      <span class="cause-tag">Good Health</span>
+    </div>
+    <div class="cause-card">
+      <span class="cause-icon">🌍</span>
+      <h3>Community Building</h3>
+      <p>Rallying students, professionals, and citizens to create a movement of kindness that transforms neighbourhoods across India.</p>
+      <span class="cause-tag">Social Uplift</span>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="impact-wrap">
+    <div class="reveal">
+      <span class="section-eyebrow">Real Change</span>
+      <h2 class="section-title">Why It Matters</h2>
+      <ul class="impact-list">
+        <li>
+          <span class="impact-icon">🍽️</span>
+          <div>
+            <strong>Fighting Hunger Daily</strong>
+            <span>Over 50,000 meals served across Kanpur, Lucknow, and UP districts since 2020.</span>
+          </div>
+        </li>
+        <li>
+          <span class="impact-icon">🎒</span>
+          <div>
+            <strong>Children Back in School</strong>
+            <span>Education kits and tuition support helped 3,000+ children rejoin school after COVID dropouts.</span>
+          </div>
+        </li>
+        <li>
+          <span class="impact-icon">💪</span>
+          <div>
+            <strong>Student-Led Movement</strong>
+            <span>500+ young volunteers proving that youth power can create lasting social change.</span>
+          </div>
+        </li>
+        <li>
+          <span class="impact-icon">🏅</span>
+          <div>
+            <strong>NITI Aayog Recognised</strong>
+            <span>Featured in Pioneer, Dainik Jagran, and Hindustan — a voice for the voiceless.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="impact-visual reveal">
+      <h3>Our Progress in 2024</h3>
+      <div class="progress-item">
+        <div class="progress-label"><span>Food Distribution</span><span>92%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:92%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Education Reach</span><span>78%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Hygiene Awareness</span><span>85%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Healthcare Camps</span><span>64%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:64%"></div></div>
+      </div>
+      <p style="color:rgba(255,255,255,.7);font-size:.8rem;margin-top:20px;">
+        * Annual goal completion across all verticals
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="background:var(--surface);" id="gallery">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Moments of Change</span>
+    <h2 class="section-title">Our Work in Action</h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">🍱<div class="overlay"><p>Food Camp, Kanpur</p></div></div>
+    <div class="gallery-item">📖<div class="overlay"><p>Free Tuition Drive</p></div></div>
+    <div class="gallery-item">👕<div class="overlay"><p>Clothing Distribution</p></div></div>
+    <div class="gallery-item">🌺<div class="overlay"><p>Women's Health Camp</p></div></div>
+    <div class="gallery-item">🏥<div class="overlay"><p>Medical Check-Up Camp</p></div></div>
+    <div class="gallery-item">🌟<div class="overlay"><p>Volunteer Day 2024</p></div></div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join" class="join-bg">
+  <div class="section-header reveal" style="text-align:center;">
+    <span class="section-eyebrow">Take Action</span>
+    <h2 class="section-title">Be the Change</h2>
+    <p class="section-sub" style="margin:0 auto;">There is always a place for you at NayePankh. Find your way to make a difference.</p>
+  </div>
+  <div class="join-cards reveal">
+    <div class="join-card">
+      <div class="icon">❤️</div>
+      <h3>Donate</h3>
+      <p>Every rupee goes directly to the field. Your donation is 80G tax-exempt and fully transparent.</p>
+      <a href="#contact" class="btn-primary">Donate Now</a>
+    </div>
+    <div class="join-card">
+      <div class="icon">🙋</div>
+      <h3>Volunteer</h3>
+      <p>Join 500+ students and professionals making an on-ground difference in their communities.</p>
+      <a href="#contact" class="btn-outline">Sign Up</a>
+    </div>
+    <div class="join-card">
+      <div class="icon">📣</div>
+      <h3>Spread the Word</h3>
+      <p>Share our mission on social media. Awareness is the first step toward change.</p>
+      <a href="#contact" class="btn-outline">Share</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="reveal">
+      <span class="section-eyebrow">Get In Touch</span>
+      <h2 class="section-title">We'd Love to Hear From You</h2>
+      <p class="contact-info">
+        <span style="color:var(--muted);line-height:1.7;display:block;margin-bottom:28px;">
+          Whether you want to donate, volunteer, partner with us, or simply learn more — reach out and we'll get back to you.
+        </span>
+      </p>
+      <div class="contact-detail"><span>📧</span><span>contact@nayepankh.com</span></div>
+      <div class="contact-detail"><span>📞</span><span>+91 83185 00748</span></div>
+      <div class="contact-detail"><span>📍</span><span>Kanpur, Uttar Pradesh, India</span></div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form">
+        <input type="text" placeholder="Your Name" />
+        <input type="email" placeholder="Email Address" />
+        <input type="text" placeholder="Subject" />
+        <textarea placeholder="Your Message"></textarea>
+        <button class="btn-primary" onclick="alert('Thank you! We will get back to you soon. 🕊️')">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:1.2rem;">🕊️ NayePankh Foundation</div>
+      <p>UP Government registered NGO | 80G & 12A certified | Affiliated with NITI Aayog. Giving wings to the underprivileged since 2020.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#about">About Us</a>
+      <a href="#causes">Our Causes</a>
+      <a href="#impact">Our Impact</a>
+      <a href="#join">Get Involved</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:contact@nayepankh.com">contact@nayepankh.com</a>
+      <a href="tel:+918318500748">+91 83185 00748</a>
+      <a href="#">nayepankh.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 NayePankh Foundation. All rights reserved.</span>
+    <span>Made with ❤️ for a better India</span>
+  </div>
+</footer>
+
+<script>
+  // Dark mode toggle
+  const btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    btn.textContent = isDark ? '🌙' : '☀️';
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCount(el, target) {
+    let current = 0;
+    const step = target / 60;
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(interval); }
+      el.textContent = target >= 10000
+        ? (current / 100000).toFixed(1) + 'L+'
+        : Math.floor(current) + '+';
+    }, 25);
+  }
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('[data-target]').forEach(el => {
+          animateCount(el, parseInt(el.dataset.target));
+        });
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelector('.stats') && statsObserver.observe(document.querySelector('.stats'));
+</script>
+</body>
+</html>
